@@ -1,0 +1,22 @@
+services:
+  db:
+    image: mysql:8.0
+    container_name: hamburgueria-db
+    restart: always
+    environment:
+      MYSQL_DATABASE: hamburgueria
+      MYSQL_ROOT_PASSWORD: root123
+    ports:
+    - "3307:3306"
+
+  api:
+    build: .
+    container_name: hamburgueria-api
+    restart: always
+    command: python manage.py runserver 0.0.0.0:8000
+    volumes:
+      - .:/app
+    ports:
+      - "8000:8000"
+    depends_on:
+      - db
